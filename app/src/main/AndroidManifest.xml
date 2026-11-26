@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".ScheduleActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <receiver android:name=".ScheduleReceiver" android:exported="false" />
+
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <activity android:name=".TriggerActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="tl.backup.schedule.action.BACKUP" />
+                <action android:name="tl.backup.schedule.action.RESTORE" />
+                <action android:name="com.ss.launcher2.bkpsched.action.BACKUP" />
+                <action android:name="com.ss.launcher2.bkpsched.action.RESTORE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity-alias
+            android:name=".AliasBackupActive"
+            android:targetActivity=".TriggerActivity"
+            android:exported="true"
+            android:label="@string/alias_backup_active">
+            <intent-filter>
+                <action android:name="tl.backup.schedule.action.BACKUP" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".AliasBackupWork"
+            android:targetActivity=".TriggerActivity"
+            android:exported="true"
+            android:label="@string/alias_backup_work">
+            <intent-filter>
+                <action android:name="tl.backup.schedule.action.BACKUP" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".AliasBackupHome"
+            android:targetActivity=".TriggerActivity"
+            android:exported="true"
+            android:label="@string/alias_backup_home">
+            <intent-filter>
+                <action android:name="tl.backup.schedule.action.BACKUP" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".AliasRestoreWork"
+            android:targetActivity=".TriggerActivity"
+            android:exported="true"
+            android:label="@string/alias_restore_work">
+            <intent-filter>
+                <action android:name="tl.backup.schedule.action.RESTORE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".AliasRestoreHome"
+            android:targetActivity=".TriggerActivity"
+            android:exported="true"
+            android:label="@string/alias_restore_home">
+            <intent-filter>
+                <action android:name="tl.backup.schedule.action.RESTORE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <receiver android:name=".TriggerReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="tl.backup.schedule.action.BACKUP" />
+                <action android:name="tl.backup.schedule.action.RESTORE" />
+                <action android:name="com.ss.launcher2.bkpsched.action.BACKUP" />
+                <action android:name="com.ss.launcher2.bkpsched.action.RESTORE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver android:name=".BackupWidgetProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/backup_widget_info" />
+        </receiver>
+
+        <activity
+            android:name=".BackupWidgetConfigActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".BackupRunActivity" android:exported="false" />
+
+        <receiver android:name=".RestoreWidgetProvider" android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/restore_widget_info" />
+        </receiver>
+
+        <activity
+            android:name=".RestoreWidgetConfigActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".RestoreConfirmActivity" android:exported="false" />
+
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="${applicationId}.shizuku"
+            android:enabled="true"
+            android:exported="true"
+            android:multiprocess="false"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"
+            tools:ignore="ScopedStorage" />
+    </application>
+
+</manifest>

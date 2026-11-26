@@ -1,0 +1,423 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="tl.backup.schedule"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="36" />
+10
+11    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+11-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:5:5-81
+11-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:5:22-78
+12    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+12-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:6:5-78
+12-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:6:22-75
+13
+14    <permission
+14-->[androidx.core:core:1.13.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\016ede1e47b7a7377a0c92befd0ef4ed\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+15        android:name="tl.backup.schedule.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+15-->[androidx.core:core:1.13.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\016ede1e47b7a7377a0c92befd0ef4ed\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+16        android:protectionLevel="signature" />
+16-->[androidx.core:core:1.13.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\016ede1e47b7a7377a0c92befd0ef4ed\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+17
+18    <uses-permission android:name="tl.backup.schedule.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+18-->[androidx.core:core:1.13.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\016ede1e47b7a7377a0c92befd0ef4ed\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+18-->[androidx.core:core:1.13.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\016ede1e47b7a7377a0c92befd0ef4ed\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+19
+20    <application
+20-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:8:5-158:19
+21        android:allowBackup="true"
+21-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:9:9-35
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.13.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\016ede1e47b7a7377a0c92befd0ef4ed\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+23        android:debuggable="true"
+24        android:extractNativeLibs="false"
+25        android:icon="@android:drawable/sym_def_app_icon"
+25-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:10:9-58
+26        android:label="@string/app_name"
+26-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:11:9-41
+27        android:supportsRtl="true"
+27-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:12:9-35
+28        android:theme="@style/AppTheme" >
+28-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:13:9-40
+29        <activity
+29-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:15:9-25:20
+30            android:name="tl.backup.schedule.ScheduleActivity"
+30-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:16:13-45
+31            android:exported="true" >
+31-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:17:13-36
+32            <intent-filter>
+32-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:18:13-21:29
+33                <action android:name="android.intent.action.MAIN" />
+33-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:19:17-69
+33-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:19:25-66
+34
+35                <category android:name="android.intent.category.LAUNCHER" />
+35-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:20:17-77
+35-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:20:27-74
+36            </intent-filter>
+37
+38            <meta-data
+38-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:22:13-24:53
+39                android:name="android.app.shortcuts"
+39-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:23:17-53
+40                android:resource="@xml/shortcuts" />
+40-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:24:17-50
+41        </activity>
+42
+43        <receiver
+43-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:27:9-79
+44            android:name="tl.backup.schedule.ScheduleReceiver"
+44-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:27:19-51
+45            android:exported="false" />
+45-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:27:52-76
+46        <receiver
+46-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:29:9-36:20
+47            android:name="tl.backup.schedule.BootReceiver"
+47-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:29:19-47
+48            android:exported="true" >
+48-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:29:48-71
+49            <intent-filter>
+49-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:30:13-35:29
+50                <action android:name="android.intent.action.BOOT_COMPLETED" />
+50-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:31:17-79
+50-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:31:25-76
+51                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+51-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:32:17-84
+51-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:32:25-81
+52                <action android:name="android.intent.action.TIME_SET" />
+52-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:33:17-73
+52-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:33:25-70
+53                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+53-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:34:17-81
+53-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:34:25-78
+54            </intent-filter>
+55        </receiver>
+56
+57        <activity
+57-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:38:9-46:20
+58            android:name="tl.backup.schedule.TriggerActivity"
+58-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:38:19-50
+59            android:exported="true" >
+59-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:38:51-74
+60            <intent-filter>
+60-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:39:13-45:29
+61                <action android:name="tl.backup.schedule.action.BACKUP" />
+61-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:17-75
+61-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:25-72
+62                <action android:name="tl.backup.schedule.action.RESTORE" />
+62-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:41:17-76
+62-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:41:25-73
+63                <action android:name="com.ss.launcher2.bkpsched.action.BACKUP" />
+63-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:42:17-82
+63-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:42:25-79
+64                <action android:name="com.ss.launcher2.bkpsched.action.RESTORE" />
+64-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:43:17-83
+64-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:43:25-80
+65
+66                <category android:name="android.intent.category.DEFAULT" />
+66-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:17-76
+66-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:27-73
+67            </intent-filter>
+68        </activity>
+69
+70        <activity-alias
+70-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:92:9-101:26
+71            android:name="tl.backup.schedule.AliasRestoreHome"
+71-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:93:13-45
+72            android:exported="true"
+72-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:95:13-36
+73            android:label="@string/alias_restore_home"
+73-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:96:13-55
+74            android:targetActivity="tl.backup.schedule.TriggerActivity" >
+74-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:94:13-54
+75            <intent-filter>
+75-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:86:13-89:29
+76                <action android:name="tl.backup.schedule.action.RESTORE" />
+76-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:41:17-76
+76-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:41:25-73
+77
+78                <category android:name="android.intent.category.DEFAULT" />
+78-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:17-76
+78-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:27-73
+79            </intent-filter>
+80        </activity-alias>
+81        <activity-alias
+81-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:81:9-90:26
+82            android:name="tl.backup.schedule.AliasRestoreWork"
+82-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:82:13-45
+83            android:exported="true"
+83-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:84:13-36
+84            android:label="@string/alias_restore_work"
+84-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:85:13-55
+85            android:targetActivity="tl.backup.schedule.TriggerActivity" >
+85-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:83:13-54
+86            <intent-filter>
+86-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:86:13-89:29
+87                <action android:name="tl.backup.schedule.action.RESTORE" />
+87-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:41:17-76
+87-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:41:25-73
+88
+89                <category android:name="android.intent.category.DEFAULT" />
+89-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:17-76
+89-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:27-73
+90            </intent-filter>
+91        </activity-alias>
+92        <activity-alias
+92-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:70:9-79:26
+93            android:name="tl.backup.schedule.AliasBackupHome"
+93-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:71:13-44
+94            android:exported="true"
+94-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:73:13-36
+95            android:label="@string/alias_backup_home"
+95-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:74:13-54
+96            android:targetActivity="tl.backup.schedule.TriggerActivity" >
+96-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:72:13-54
+97            <intent-filter>
+97-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:53:13-56:29
+98                <action android:name="tl.backup.schedule.action.BACKUP" />
+98-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:17-75
+98-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:25-72
+99
+100                <category android:name="android.intent.category.DEFAULT" />
+100-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:17-76
+100-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:27-73
+101            </intent-filter>
+102        </activity-alias>
+103        <activity-alias
+103-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:59:9-68:26
+104            android:name="tl.backup.schedule.AliasBackupWork"
+104-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:60:13-44
+105            android:exported="true"
+105-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:62:13-36
+106            android:label="@string/alias_backup_work"
+106-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:63:13-54
+107            android:targetActivity="tl.backup.schedule.TriggerActivity" >
+107-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:61:13-54
+108            <intent-filter>
+108-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:53:13-56:29
+109                <action android:name="tl.backup.schedule.action.BACKUP" />
+109-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:17-75
+109-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:25-72
+110
+111                <category android:name="android.intent.category.DEFAULT" />
+111-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:17-76
+111-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:27-73
+112            </intent-filter>
+113        </activity-alias>
+114        <activity-alias
+114-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:48:9-57:26
+115            android:name="tl.backup.schedule.AliasBackupActive"
+115-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:49:13-46
+116            android:exported="true"
+116-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:51:13-36
+117            android:label="@string/alias_backup_active"
+117-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:52:13-56
+118            android:targetActivity="tl.backup.schedule.TriggerActivity" >
+118-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:50:13-54
+119            <intent-filter>
+119-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:53:13-56:29
+120                <action android:name="tl.backup.schedule.action.BACKUP" />
+120-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:17-75
+120-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:25-72
+121
+122                <category android:name="android.intent.category.DEFAULT" />
+122-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:17-76
+122-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:44:27-73
+123            </intent-filter>
+124        </activity-alias>
+125
+126        <receiver
+126-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:103:9-110:20
+127            android:name="tl.backup.schedule.TriggerReceiver"
+127-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:103:19-50
+128            android:exported="true" >
+128-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:103:51-74
+129            <intent-filter>
+129-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:104:13-109:29
+130                <action android:name="tl.backup.schedule.action.BACKUP" />
+130-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:17-75
+130-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:40:25-72
+131                <action android:name="tl.backup.schedule.action.RESTORE" />
+131-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:41:17-76
+131-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:41:25-73
+132                <action android:name="com.ss.launcher2.bkpsched.action.BACKUP" />
+132-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:42:17-82
+132-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:42:25-79
+133                <action android:name="com.ss.launcher2.bkpsched.action.RESTORE" />
+133-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:43:17-83
+133-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:43:25-80
+134            </intent-filter>
+135        </receiver>
+136        <receiver
+136-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:112:9-119:20
+137            android:name="tl.backup.schedule.BackupWidgetProvider"
+137-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:112:19-55
+138            android:exported="true" >
+138-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:112:56-79
+139            <intent-filter>
+139-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:113:13-115:29
+140                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+140-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:114:17-84
+140-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:114:25-81
+141            </intent-filter>
+142
+143            <meta-data
+143-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:116:13-118:62
+144                android:name="android.appwidget.provider"
+144-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:117:17-58
+145                android:resource="@xml/backup_widget_info" />
+145-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:118:17-59
+146        </receiver>
+147
+148        <activity
+148-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:121:9-127:20
+149            android:name="tl.backup.schedule.BackupWidgetConfigActivity"
+149-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:122:13-55
+150            android:exported="true" >
+150-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:123:13-36
+151            <intent-filter>
+151-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:124:13-126:29
+152                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+152-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:125:17-87
+152-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:125:25-84
+153            </intent-filter>
+154        </activity>
+155        <activity
+155-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:129:9-80
+156            android:name="tl.backup.schedule.BackupRunActivity"
+156-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:129:19-52
+157            android:exported="false" />
+157-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:129:53-77
+158
+159        <receiver
+159-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:131:9-138:20
+160            android:name="tl.backup.schedule.RestoreWidgetProvider"
+160-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:131:19-56
+161            android:exported="true" >
+161-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:131:57-80
+162            <intent-filter>
+162-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:113:13-115:29
+163                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+163-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:114:17-84
+163-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:114:25-81
+164            </intent-filter>
+165
+166            <meta-data
+166-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:116:13-118:62
+167                android:name="android.appwidget.provider"
+167-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:117:17-58
+168                android:resource="@xml/restore_widget_info" />
+168-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:118:17-59
+169        </receiver>
+170
+171        <activity
+171-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:140:9-146:20
+172            android:name="tl.backup.schedule.RestoreWidgetConfigActivity"
+172-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:141:13-56
+173            android:exported="true" >
+173-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:142:13-36
+174            <intent-filter>
+174-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:124:13-126:29
+175                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+175-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:125:17-87
+175-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:125:25-84
+176            </intent-filter>
+177        </activity>
+178        <activity
+178-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:148:9-85
+179            android:name="tl.backup.schedule.RestoreConfirmActivity"
+179-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:148:19-57
+180            android:exported="false" />
+180-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:148:58-82
+181
+182        <provider
+183            android:name="rikka.shizuku.ShizukuProvider"
+183-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:151:13-57
+184            android:authorities="tl.backup.schedule.shizuku"
+184-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:152:13-59
+185            android:enabled="true"
+185-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:153:13-35
+186            android:exported="true"
+186-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:154:13-36
+187            android:multiprocess="false"
+187-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:155:13-41
+188            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+188-->C:\Users\Intelcia\AndroidStudioProjects\BackupSchedule\app\src\main\AndroidManifest.xml:156:13-79
+189        <provider
+189-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\b4704a72c6bd24f6216efdb13a9d1501\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+190            android:name="androidx.startup.InitializationProvider"
+190-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\b4704a72c6bd24f6216efdb13a9d1501\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+191            android:authorities="tl.backup.schedule.androidx-startup"
+191-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\b4704a72c6bd24f6216efdb13a9d1501\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+192            android:exported="false" >
+192-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\b4704a72c6bd24f6216efdb13a9d1501\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+193            <meta-data
+193-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\b4704a72c6bd24f6216efdb13a9d1501\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+194                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+194-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\b4704a72c6bd24f6216efdb13a9d1501\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+195                android:value="androidx.startup" />
+195-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\b4704a72c6bd24f6216efdb13a9d1501\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+196            <meta-data
+196-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\c97276ab8bf5750ea92759da4b539e58\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+197                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+197-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\c97276ab8bf5750ea92759da4b539e58\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+198                android:value="androidx.startup" />
+198-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\c97276ab8bf5750ea92759da4b539e58\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+199            <meta-data
+199-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+200                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+200-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+201                android:value="androidx.startup" />
+201-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+202        </provider>
+203
+204        <meta-data
+204-->[dev.rikka.shizuku:provider:13.1.5] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\57e4f1f293e082104fbb17e4ca561d65\transformed\provider-13.1.5\AndroidManifest.xml:11:9-13:36
+205            android:name="moe.shizuku.client.V3_SUPPORT"
+205-->[dev.rikka.shizuku:provider:13.1.5] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\57e4f1f293e082104fbb17e4ca561d65\transformed\provider-13.1.5\AndroidManifest.xml:12:13-57
+206            android:value="true" />
+206-->[dev.rikka.shizuku:provider:13.1.5] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\57e4f1f293e082104fbb17e4ca561d65\transformed\provider-13.1.5\AndroidManifest.xml:13:13-33
+207
+208        <receiver
+208-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+209            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+209-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+210            android:directBootAware="false"
+210-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+211            android:enabled="true"
+211-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+212            android:exported="true"
+212-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+213            android:permission="android.permission.DUMP" >
+213-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+214            <intent-filter>
+214-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+215                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+215-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+215-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+216            </intent-filter>
+217            <intent-filter>
+217-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+218                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+218-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+218-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+219            </intent-filter>
+220            <intent-filter>
+220-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+221                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+221-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+221-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+222            </intent-filter>
+223            <intent-filter>
+223-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+224                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+224-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+224-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Intelcia\.gradle\caches\9.6.0\transforms\25aed1aea6b918a0d24c5a8d817975d9\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+225            </intent-filter>
+226        </receiver>
+227    </application>
+228
+229</manifest>

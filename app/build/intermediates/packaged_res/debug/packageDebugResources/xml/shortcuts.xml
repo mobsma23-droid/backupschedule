@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="tts_backup_active"
+        android:enabled="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:shortcutShortLabel="@string/shortcut_backup_active"
+        android:shortcutLongLabel="@string/shortcut_backup_active">
+        <intent
+            android:action="tl.backup.schedule.action.BACKUP"
+            android:targetPackage="tl.backup.schedule"
+            android:targetClass="tl.backup.schedule.TriggerActivity" />
+        <extra android:name="profile" android:value="active" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tts_backup_work"
+        android:enabled="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:shortcutShortLabel="@string/shortcut_backup_work"
+        android:shortcutLongLabel="@string/shortcut_backup_work">
+        <intent
+            android:action="tl.backup.schedule.action.BACKUP"
+            android:targetPackage="tl.backup.schedule"
+            android:targetClass="tl.backup.schedule.TriggerActivity" />
+        <extra android:name="profile" android:value="Work" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tts_backup_home"
+        android:enabled="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:shortcutShortLabel="@string/shortcut_backup_home"
+        android:shortcutLongLabel="@string/shortcut_backup_home">
+        <intent
+            android:action="tl.backup.schedule.action.BACKUP"
+            android:targetPackage="tl.backup.schedule"
+            android:targetClass="tl.backup.schedule.TriggerActivity" />
+        <extra android:name="profile" android:value="Home" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tts_restore_work"
+        android:enabled="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:shortcutShortLabel="@string/shortcut_restore_work"
+        android:shortcutLongLabel="@string/shortcut_restore_work">
+        <intent
+            android:action="tl.backup.schedule.action.RESTORE"
+            android:targetPackage="tl.backup.schedule"
+            android:targetClass="tl.backup.schedule.TriggerActivity" />
+        <extra android:name="profile" android:value="Work" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="tts_restore_home"
+        android:enabled="true"
+        android:icon="@android:drawable/sym_def_app_icon"
+        android:shortcutShortLabel="@string/shortcut_restore_home"
+        android:shortcutLongLabel="@string/shortcut_restore_home">
+        <intent
+            android:action="tl.backup.schedule.action.RESTORE"
+            android:targetPackage="tl.backup.schedule"
+            android:targetClass="tl.backup.schedule.TriggerActivity" />
+        <extra android:name="profile" android:value="Home" />
+    </shortcut>
+</shortcuts>
