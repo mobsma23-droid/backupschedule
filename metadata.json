@@ -1,0 +1,6 @@
+{
+  "name": "TL Backup",
+  "description": "Back up and restore your Total Launcher setup on a schedule or via widgets and shortcuts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
