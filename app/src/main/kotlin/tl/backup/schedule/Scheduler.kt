@@ -28,6 +28,32 @@ object Scheduler {
         val app = context.applicationContext
         val alarm = app.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarm.cancel(pending(app, item.id))
+
+        val workName = "backup_work_${item.id}"
+        if (item.enabled && item.periodMin > 0) {
+            val constraints = androidx.work.Constraints.Builder()
+                .setRequiredNetworkType(androidx.work.NetworkType.NOT_REQUIRED)
+                .build()
+            val data = androidx.work.workDataOf(
+                "target" to item.target,
+                "type" to item.type
+            )
+            val intervalMinutes = item.periodMin.toLong().coerceAtLeast(15L)
+            val periodicWork = androidx.work.PeriodicWorkRequestBuilder<BackupWorker>(
+                intervalMinutes, java.util.concurrent.TimeUnit.MINUTES
+            )
+                .setConstraints(constraints)
+                .setInputData(data)
+                .build()
+            androidx.work.WorkManager.getInstance(app).enqueueUniquePeriodicWork(
+                workName,
+                androidx.work.ExistingPeriodicWorkPolicy.UPDATE,
+                periodicWork
+            )
+        } else {
+            androidx.work.WorkManager.getInstance(app).cancelUniqueWork(workName)
+        }
+
         if (!item.enabled) return
         val now = System.currentTimeMillis()
         val trigger = when {
@@ -50,6 +76,7 @@ object Scheduler {
         val app = context.applicationContext
         val alarm = app.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarm.cancel(pending(app, id))
+        androidx.work.WorkManager.getInstance(app).cancelUniqueWork("backup_work_$id")
     }
 
     fun cancelAll(context: Context) {
@@ -58,6 +85,7 @@ object Scheduler {
         val limit = ScheduleStore.nextId(app) + 2
         for (id in 0..limit) {
             alarm.cancel(pending(app, id))
+            androidx.work.WorkManager.getInstance(app).cancelUniqueWork("backup_work_$id")
         }
     }
 

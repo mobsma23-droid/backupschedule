@@ -13,10 +13,10 @@
     <string name="cleanup_now">Clean up old backups now</string>
     <string name="automation_on">Automation: on</string>
     <string name="automation_off">Automation: off</string>
-    <string name="grant_shizuku">Grant Shizuku access</string>
-    <string name="shizuku_ready">Shizuku access already enabled</string>
-    <string name="shizuku_required">Grant Shizuku access first</string>
-    <string name="shizuku_not_running">Start Shizuku, then tap again</string>
+    <string name="grant_shizuku">Check ADB connection</string>
+    <string name="shizuku_ready">ADB shell connection active</string>
+    <string name="shizuku_required">ADB shell access required</string>
+    <string name="shizuku_not_running">ADB connection not ready</string>
     <string name="last_result">Last run: %1$s</string>
     <string name="last_none">No scheduled backup has run yet.</string>
     <string name="active_profile">Active profile: %1$s</string>
@@ -82,4 +82,14 @@
     <string name="shortcut_backup_home">Backup Home</string>
     <string name="shortcut_restore_work">Restore Work</string>
     <string name="shortcut_restore_home">Restore Home</string>
+    <string name="tab_schedules">Schedules</string>
+    <string name="tab_profiles">Profiles</string>
+    <string name="tab_scanner">Backup Center</string>
+    <string name="scan_backup_center">Scan Backup Center</string>
+    <string name="scanning">Scanning Total Launcher backup center...</string>
+    <string name="no_scanned_backups">No backup files found in backup center.</string>
+    <string name="assign_to_profile">Assign to Profile</string>
+    <string name="assigned_success">Assigned backup to profile %1$s</string>
+    <string name="select_profile_target">Select profile to assign this backup:</string>
+    <string name="new_profile_option">+ Create new profile...</string>
 </resources>

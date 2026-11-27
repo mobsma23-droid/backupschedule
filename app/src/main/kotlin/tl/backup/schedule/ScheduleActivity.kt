@@ -2,49 +2,84 @@ package tl.backup.schedule
 
 import android.app.TimePickerDialog
 import android.os.Bundle
+import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import rikka.shizuku.Shizuku
 
 class ScheduleActivity : AppCompatActivity() {
     private lateinit var scheduleList: LinearLayout
+    private lateinit var backupsList: LinearLayout
+    private lateinit var scannedList: LinearLayout
     private lateinit var tvLast: TextView
     private lateinit var tvActive: TextView
     private lateinit var tvShizuku: TextView
     private lateinit var btnCleanupMode: Button
     private lateinit var btnAutomation: Button
 
-    private val permissionListener = Shizuku.OnRequestPermissionResultListener { _, _ -> refresh() }
+    private lateinit var tab1Container: ScrollView
+    private lateinit var tab2Container: ScrollView
+    private lateinit var tab3Container: ScrollView
+    private lateinit var btnTab1: Button
+    private lateinit var btnTab2: Button
+    private lateinit var btnTab3: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
         scheduleList = findViewById(R.id.scheduleList)
+        backupsList = findViewById(R.id.backupsList)
+        scannedList = findViewById(R.id.scannedList)
         tvLast = findViewById(R.id.tvLast)
         tvActive = findViewById(R.id.tvActive)
         tvShizuku = findViewById(R.id.tvShizuku)
         btnCleanupMode = findViewById(R.id.btnCleanupMode)
         btnAutomation = findViewById(R.id.btnAutomation)
 
+        tab1Container = findViewById(R.id.tab1Container)
+        tab2Container = findViewById(R.id.tab2Container)
+        tab3Container = findViewById(R.id.tab3Container)
+        btnTab1 = findViewById(R.id.btnTab1)
+        btnTab2 = findViewById(R.id.btnTab2)
+        btnTab3 = findViewById(R.id.btnTab3)
+
+        btnTab1.setOnClickListener { switchTab(1) }
+        btnTab2.setOnClickListener { switchTab(2) }
+        btnTab3.setOnClickListener { switchTab(3) }
+
+        findViewById<TextView>(R.id.tvAppName).setOnClickListener {
+            AlertDialog.Builder(this)
+                .setTitle(R.string.app_name)
+                .setMessage(R.string.app_description)
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+        }
+
         findViewById<Button>(R.id.btnShizuku).setOnClickListener { requestShizuku() }
         findViewById<Button>(R.id.btnAdd).setOnClickListener { showWizard(null) }
         findViewById<Button>(R.id.btnBackupNow).setOnClickListener { runTestBackup() }
         findViewById<Button>(R.id.btnRestoreNow).setOnClickListener { chooseRestore() }
         findViewById<Button>(R.id.btnActive).setOnClickListener { pickActiveProfile() }
-        findViewById<Button>(R.id.btnProfiles).setOnClickListener { showProfilesDialog() }
+        
+        findViewById<Button>(R.id.btnProfilesTab2).setOnClickListener { showProfilesDialog() }
+        findViewById<Button>(R.id.btnAddProfileTab2).setOnClickListener { addProfileDialog() }
+
         btnCleanupMode.setOnClickListener { cycleCleanup() }
         findViewById<Button>(R.id.btnCleanupNow).setOnClickListener { runCleanup() }
         btnAutomation.setOnClickListener { toggleAutomation() }
 
-        Shizuku.addRequestPermissionResultListener(permissionListener)
+        findViewById<Button>(R.id.btnScanBackupCenter).setOnClickListener { scanBackupCenterAction() }
+
         Scheduler.rearmAll(this)
+        switchTab(1)
         refresh()
     }
 
@@ -55,8 +90,21 @@ class ScheduleActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
-        Shizuku.removeRequestPermissionResultListener(permissionListener)
         super.onDestroy()
+    }
+
+    private fun switchTab(tab: Int) {
+        tab1Container.visibility = if (tab == 1) View.VISIBLE else View.GONE
+        tab2Container.visibility = if (tab == 2) View.VISIBLE else View.GONE
+        tab3Container.visibility = if (tab == 3) View.VISIBLE else View.GONE
+
+        btnTab1.alpha = if (tab == 1) 1.0f else 0.6f
+        btnTab2.alpha = if (tab == 2) 1.0f else 0.6f
+        btnTab3.alpha = if (tab == 3) 1.0f else 0.6f
+
+        if (tab == 2) {
+            renderBackupsTab2()
+        }
     }
 
     private fun refresh() {
@@ -78,6 +126,9 @@ class ScheduleActivity : AppCompatActivity() {
             if (Automation.enabled(this)) R.string.automation_on else R.string.automation_off
         )
         renderSchedules()
+        if (tab2Container.visibility == View.VISIBLE) {
+            renderBackupsTab2()
+        }
     }
 
     private fun cleanupLabel(): String {
@@ -142,6 +193,149 @@ class ScheduleActivity : AppCompatActivity() {
         }
     }
 
+    private fun renderBackupsTab2() {
+        backupsList.removeAllViews()
+        if (!BackupEngine.isReady()) {
+            backupsList.addView(TextView(this).apply {
+                text = getString(R.string.shizuku_required)
+                textSize = 14f
+            })
+            return
+        }
+        val backups = BackupEngine.listBackups()
+        if (backups.isEmpty()) {
+            backupsList.addView(TextView(this).apply {
+                text = getString(R.string.no_backups)
+                textSize = 14f
+            })
+            return
+        }
+        for (b in backups) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, 8, 0, 8)
+            }
+            val tv = TextView(this).apply {
+                text = b
+                textSize = 15f
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            }
+            val restoreBtn = Button(this).apply {
+                text = getString(R.string.restore_positive)
+                textSize = 12f
+                setOnClickListener { confirmRestore(b) }
+            }
+            val deleteBtn = Button(this).apply {
+                text = getString(R.string.delete)
+                textSize = 12f
+                setOnClickListener {
+                    Thread {
+                        BackupEngine.delete(b)
+                        runOnUiThread { renderBackupsTab2() }
+                    }.start()
+                }
+            }
+            row.addView(tv)
+            row.addView(restoreBtn)
+            row.addView(deleteBtn)
+            backupsList.addView(row)
+        }
+    }
+
+    private fun scanBackupCenterAction() {
+        if (!requireShizuku()) return
+        scannedList.removeAllViews()
+        scannedList.addView(TextView(this).apply {
+            text = getString(R.string.scanning)
+            textSize = 14f
+        })
+        Thread {
+            val items = BackupEngine.scanBackupCenter()
+            runOnUiThread {
+                scannedList.removeAllViews()
+                if (items.isEmpty()) {
+                    scannedList.addView(TextView(this).apply {
+                        text = getString(R.string.no_scanned_backups)
+                        textSize = 14f
+                    })
+                    return@runOnUiThread
+                }
+                for (item in items) {
+                    val row = LinearLayout(this).apply {
+                        orientation = LinearLayout.VERTICAL
+                        setPadding(0, 12, 0, 12)
+                    }
+                    row.addView(TextView(this).apply {
+                        text = "${item.name}\nPath: ${item.path}"
+                        textSize = 13f
+                    })
+                    val btnAssign = Button(this).apply {
+                        text = getString(R.string.assign_to_profile)
+                        textSize = 12f
+                        setOnClickListener { assignScannedToProfile(item) }
+                    }
+                    row.addView(btnAssign)
+                    scannedList.addView(row)
+                }
+            }
+        }.start()
+    }
+
+    private fun assignScannedToProfile(item: BackupEngine.ScannedBackupItem) {
+        val profiles = ScheduleStore.getProfiles(this)
+        val choices = mutableListOf<String>()
+        choices.addAll(profiles)
+        choices.add(getString(R.string.new_profile_option))
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.select_profile_target)
+            .setItems(choices.toTypedArray()) { _, which ->
+                if (which == choices.size - 1) {
+                    promptNewProfileForScan(item)
+                } else {
+                    doImportScan(item, profiles[which])
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun promptNewProfileForScan(item: BackupEngine.ScannedBackupItem) {
+        val input = EditText(this).apply {
+            hint = getString(R.string.profile_name)
+            isSingleLine = true
+            setPadding(48, 24, 48, 24)
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.add_profile)
+            .setView(input)
+            .setPositiveButton(R.string.save) { _, _ ->
+                val name = input.text?.toString().orEmpty()
+                if (!ScheduleStore.isSafeProfileName(name)) {
+                    Toast.makeText(this, R.string.invalid_profile, Toast.LENGTH_SHORT).show()
+                    return@setPositiveButton
+                }
+                ScheduleStore.addProfile(this, name)
+                doImportScan(item, name)
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun doImportScan(item: BackupEngine.ScannedBackupItem, profileName: String) {
+        Thread {
+            val success = BackupEngine.importScannedBackup(item.path, profileName)
+            runOnUiThread {
+                if (success) {
+                    Toast.makeText(this, getString(R.string.assigned_success, profileName), Toast.LENGTH_SHORT).show()
+                    switchTab(2)
+                } else {
+                    Toast.makeText(this, "Failed to assign backup", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }.start()
+    }
+
     private fun controlButton(label: Int, action: () -> Unit): Button = Button(this).apply {
         text = getString(label)
         textSize = 11f
@@ -155,18 +349,11 @@ class ScheduleActivity : AppCompatActivity() {
 
     private fun requestShizuku() {
         if (BackupEngine.isReady()) {
-            refresh()
-            return
-        }
-        try {
-            if (Shizuku.pingBinder()) {
-                Shizuku.requestPermission(1001)
-            } else {
-                Toast.makeText(this, R.string.shizuku_not_running, Toast.LENGTH_SHORT).show()
-            }
-        } catch (e: Exception) {
+            Toast.makeText(this, R.string.shizuku_ready, Toast.LENGTH_SHORT).show()
+        } else {
             Toast.makeText(this, R.string.shizuku_not_running, Toast.LENGTH_SHORT).show()
         }
+        refresh()
     }
 
     private fun requireShizuku(): Boolean {

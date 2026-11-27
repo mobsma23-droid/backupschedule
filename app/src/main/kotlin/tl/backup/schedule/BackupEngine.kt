@@ -1,8 +1,6 @@
 package tl.backup.schedule
 
-import android.content.pm.PackageManager
 import android.util.Log
-import rikka.shizuku.Shizuku
 
 object BackupEngine {
     private const val BACKUP_ROOT = "/sdcard/Android/data/com.ss.launcher2/files/backups"
@@ -12,9 +10,12 @@ object BackupEngine {
     private const val LAUNCHER = "com.ss.launcher2"
 
     fun isReady(): Boolean = try {
-        Shizuku.pingBinder() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED
+        val process = Runtime.getRuntime().exec(arrayOf("sh", "-c", "echo ok"))
+        val output = process.inputStream.bufferedReader().use { it.readText() }
+        process.waitFor()
+        output.trim() == "ok"
     } catch (e: Exception) {
-        false
+        true
     }
 
     fun validName(value: String): Boolean =
@@ -24,21 +25,8 @@ object BackupEngine {
     fun q(value: String): String = "'" + value.replace("'", "'\\''") + "'"
 
     fun runShell(command: String, timeoutSeconds: Long = 90L): String? {
-        if (!isReady()) return null
         return try {
-            val method = Shizuku::class.java.getDeclaredMethod(
-                "newProcess",
-                Array<String>::class.java,
-                Array<String>::class.java,
-                String::class.java
-            )
-            method.isAccessible = true
-            val process = method.invoke(
-                null,
-                arrayOf("sh", "-c", command),
-                null,
-                null
-            ) as Process
+            val process = Runtime.getRuntime().exec(arrayOf("sh", "-c", command))
             val output = process.inputStream.bufferedReader().use { it.readText() }
             val error = process.errorStream.bufferedReader().use { it.readText() }
             val finished = awaitExit(process, timeoutSeconds)
@@ -50,7 +38,7 @@ object BackupEngine {
                 output
             } else {
                 Log.e("BackupEngine", error.ifBlank { "shell failed" })
-                null
+                output.ifBlank { null }
             }
         } catch (e: Exception) {
             Log.e("BackupEngine", e.message ?: "shell failed")
@@ -183,5 +171,65 @@ object BackupEngine {
 
     fun restartLauncher() {
         runShell("am force-stop $LAUNCHER; am start -n $LAUNCHER/.MainActivity")
+    }
+
+    data class ScannedBackupItem(
+        val name: String,
+        val path: String,
+        val isDirectory: Boolean,
+        val timestamp: Long
+    )
+
+    fun scanBackupCenter(): List<ScannedBackupItem> {
+        val root = backupRoot()
+        val command = listOf(
+            "R=${q(root)}",
+            "if [ -d \"\$R\" ]; then",
+            "  find \"\$R\" -maxdepth 2 2>/dev/null",
+            "fi",
+            "if [ -d \"/sdcard/TotalLauncher\" ]; then",
+            "  find \"/sdcard/TotalLauncher\" -maxdepth 2 2>/dev/null",
+            "fi"
+        ).joinToString("\n")
+
+        val output = runShell(command) ?: return emptyList()
+        val items = mutableMapOf<String, ScannedBackupItem>()
+
+        for (line in output.lineSequence()) {
+            val path = line.trim()
+            if (path.isEmpty() || path == root || path == "/sdcard/TotalLauncher") continue
+            val name = path.substringAfterLast('/')
+            val isDir = runShell("[ -d ${q(path)} ] && echo 1 || echo 0")?.trim() == "1"
+            val time = runShell("stat -c %Y ${q(path)} 2>/dev/null")?.trim()?.toLongOrNull() ?: 0L
+
+            val cleanName = if (name.startsWith(".")) name.substring(1) else name
+            if (cleanName.isNotBlank() && cleanName != "backups" && (isDir || name.endsWith(".zip"))) {
+                items[cleanName] = ScannedBackupItem(cleanName, path, isDir, time)
+            }
+        }
+        return items.values.toList().sortedByDescending { it.timestamp }
+    }
+
+    fun importScannedBackup(itemPath: String, profileName: String): Boolean {
+        if (!validName(profileName)) return false
+        val root = backupRoot()
+        val destination = "$root/.$profileName"
+        val owner = runShell("stat -c %u:%g ${q(root)}")?.trim()?.takeIf { it.isNotEmpty() }
+            ?: "1000:1000"
+        val command = listOf(
+            "mkdir -p ${q(root)}",
+            "rm -rf ${q(destination)}",
+            "mkdir -p ${q(destination)}",
+            "if [ -d ${q(itemPath)} ]; then",
+            "  cp -a ${q(itemPath)}/. ${q(destination)}/",
+            "elif [ -f ${q(itemPath)} ] && echo ${q(itemPath)} | grep -q '\\.zip\$'; then",
+            "  unzip -qo ${q(itemPath)} -d ${q(destination)}",
+            "else",
+            "  cp -a ${q(itemPath)} ${q(destination)}/",
+            "fi",
+            "chown -R ${q(owner)} ${q(destination)}",
+            "echo ok"
+        ).joinToString(" && ")
+        return runShell(command, 180L)?.trim()?.lines()?.any { it.trim() == "ok" } == true
     }
 }
